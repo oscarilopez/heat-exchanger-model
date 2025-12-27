@@ -1,38 +1,37 @@
-# heat-exchanger-model
-Surrogate modeling of a heat exchanger using machine learning to predict heat load and reduce computational cost of high-fidelity simulations.
-# Heat Exchanger Surrogate Model
 
-## Overview
-This project develops a machine-learning surrogate model to predict heat exchanger heat load (kW) from operational state variables.
-The objective is to reduce the computational cost of high-fidelity simulations by enabling fast, data-driven predictions suitable for system-level analysis.
+# Heat Exchanger Parametric Study Dataset
 
-## Data
-The dataset consists of parametric heat exchanger simulations generated using DWSIM.
-Both original and noisy variants of process variables are provided to emulate realistic measurement uncertainty.
+This dataset was generated from a parametric simulation of a heat exchanger using DWSIM. It contains both original and noisy values for 10 key process variables, making it suitable for regression, surrogate modeling, and optimization studies.
 
-Target variable:
-- `hx_1_heat_load_kw_noisy`
+## 📄 Dataset Description
 
-## Models Evaluated
-The following regression models are trained and compared:
-- Linear Regression
-- Lasso Regression (hyperparameter tuned via cross-validation)
-- Polynomial Regression (degree selection via cross-validation)
-- Bagging Decision Trees
-- Gradient Boosting Regressor
-- Support Vector Regression (SVR)
-- Keras Multilayer Perceptron (MLP)
+The dataset has 10,000 rows and 20 columns:
+- 10 columns with original simulation data.
+- 10 columns with Gaussian noise added to simulate measurement errors.
 
-## Model Selection
-Models are evaluated using **R² (coefficient of determination)**.
-Selection is based on **4-fold cross-validated R²**, followed by final evaluation on a held-out test dataset.
+| Column Name                                               | Description                                               | Units      |
+|-----------------------------------------------------------|-----------------------------------------------------------|------------|
+| hot_inlet_temperature_k                                   | Hot stream inlet temperature                              | K          |
+| cold_inlet_mass_flow_kg_s                                 | Cold stream inlet mass flow rate                          | kg/s       |
+| hot_outlet_temperature_k                                  | Hot stream outlet temperature                             | K          |
+| cold_outlet_temperature_k                                 | Cold stream outlet temperature                            | K          |
+| hx_1_heat_load_kw                                         | Heat load of heat exchanger HX-1                          | kW         |
+| hot_outlet_pressure_pa                                    | Hot stream outlet pressure                                | Pa         |
+| cold_outlet_pressure_pa                                   | Cold stream outlet pressure                               | Pa         |
+| hot_outlet_mass_flow_kg_s                                 | Hot stream outlet mass flow rate                          | kg/s       |
+| cold_outlet_mass_flow_kg_s                                | Cold stream outlet mass flow rate                         | kg/s       |
+| hx_1_logarithmic_mean_temperature_difference_lmtd_k       | Logarithmic Mean Temperature Difference for HX-1          | K          |
+| *_noisy                                                   | Corresponding noisy values for each of the above variables|            |
 
-## Results
-The best-performing model is selected automatically and evaluated on unseen test data.
-Predicted vs. actual plots and residual diagnostics are generated for the final model.
+## 📦 Files Included
+- `heat_exchanger_dataset.csv`: Cleaned dataset with original and noisy data.
+- `README.md`: Dataset documentation.
+- `LICENSE.txt`: MIT License.
 
-## Data Source & License
-This project uses a publicly released heat exchanger parametric study dataset.
-The dataset is licensed under the MIT License.
+## 📊 Example Applications
+- Surrogate model development for heat exchanger behavior.
+- Training machine learning models with noise robustness.
+- Process optimization studies.
 
-Original dataset documentation and license are included in the `data/` directory.
+## 🔖 License
+This dataset is released under the MIT License.
