@@ -1,4 +1,3 @@
-md 
 # Heat Exchanger Surrogate Model
 
 ## Overview
@@ -41,8 +40,7 @@ Model performance is evaluated using **R² (coefficient of determination)**.
 ```bash
 pip install -r requirements.txt
 python src/train_models.py
-```md
-
+```
 ## Data Source & License
 This project uses a publicly released heat exchanger parametric study dataset.
 The dataset is licensed under the **MIT License**.
