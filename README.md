@@ -40,3 +40,11 @@ Model performance is evaluated using **R² (coefficient of determination)**.
 ```bash
 pip install -r requirements.txt
 python src/train_models.py
+```md
+
+## Data Source & License
+This project uses a publicly released heat exchanger parametric study dataset.
+The dataset is licensed under the **MIT License**.
+
+Original dataset documentation and licensing information are included unchanged in the `data/` directory.
+The license for this repository applies **only to the original code** contained herein.
