@@ -35,3 +35,8 @@ Model performance is evaluated using **R² (coefficient of determination)**.
 - Model selection is based on **4-fold cross-validated R²** on the training dataset.
 - The selected best model is then evaluated on a held-out test dataset.
 - Diagnostic plots are generated, including predicted vs. actual heat load and residual distributions.
+
+## How to Run
+```bash
+pip install -r requirements.txt
+python src/train_models.py
